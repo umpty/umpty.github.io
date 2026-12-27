@@ -19,7 +19,7 @@ import {
   preprocessCSS,
   type ResolvedConfig,
 } from 'vite';
-import { type Entry, fill } from './src/fill.ts';
+import { type Entry, fill, type Shelf } from './src/fill.ts';
 import { service } from './src/service.ts';
 
 type Names = Readonly<Record<string, string>>;
@@ -202,13 +202,41 @@ function jitless(): Plugin {
   };
 }
 
-function isShelf(value: unknown): value is readonly Entry[] {
+function isEntry(value: unknown): value is Entry {
   return (
-    Array.isArray(value) &&
-    value.every(
-      ({ name, description }) => typeof name === 'string' && typeof description === 'string',
-    )
+    typeof value === 'object' &&
+    value !== null &&
+    'name' in value &&
+    typeof value.name === 'string' &&
+    'description' in value &&
+    typeof value.description === 'string'
   );
+}
+
+type Found = Shelf & { readonly waiting: readonly Entry[]; readonly left: readonly string[] };
+
+function isFound(value: unknown): value is Found {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'at' in value &&
+    typeof value.at === 'string' &&
+    !Number.isNaN(Date.parse(value.at)) &&
+    'shelf' in value &&
+    Array.isArray(value.shelf) &&
+    value.shelf.every(isEntry) &&
+    'waiting' in value &&
+    Array.isArray(value.waiting) &&
+    value.waiting.every(isEntry) &&
+    'left' in value &&
+    Array.isArray(value.left) &&
+    value.left.every((name) => typeof name === 'string')
+  );
+}
+
+function found(): Found {
+  const value = JSON.parse(readFileSync('shelf/shelf.json', 'utf8'));
+  return isFound(value) ? value : fail('shelf/shelf.json is not what .github/shelf.sh writes');
 }
 
 /** Writes the shelf and the form into the page itself, so that both are there without scripts. */
@@ -217,12 +245,12 @@ function filled(): Plugin {
     name: 'filled',
     transformIndexHtml: {
       order: 'pre',
-      handler(page) {
-        const shelf = JSON.parse(readFileSync('shelf/shelf.json', 'utf8'));
-        return isShelf(shelf)
-          ? fill(page, shelf, process.env['SERVICE'] ?? service)
-          : fail('shelf/shelf.json is not a list of names and descriptions');
-      },
+      handler: (page) => fill(page, found(), process.env['SERVICE'] ?? service),
+    },
+    generateBundle() {
+      const { waiting, left } = found();
+      const source = JSON.stringify({ waiting, left });
+      this.emitFile({ type: 'asset', fileName: 'waiting.json', source });
     },
   };
 }

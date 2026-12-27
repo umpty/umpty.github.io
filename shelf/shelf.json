@@ -1,54 +1,209 @@
-[
-  {
-    "name": "redirproof",
-    "description": "Tests after a website move whether every old address leads straight to the right new one"
-  },
-  {
-    "name": "formbox",
-    "description": "Self hosted endpoint for the forms of static sites that stores every entry, sends it on and gives it back when it cannot"
-  },
-  {
-    "name": "histsecret",
-    "description": "Finds passwords, tokens and keys in the history of shells and other programs, removes them safely and keeps new ones out"
-  },
-  {
-    "name": "layerdust",
-    "description": "Explains what takes the disk space of Docker and removes only what is certainly not needed"
-  },
-  {
-    "name": "hookhold",
-    "description": "Self hosted inbox that keeps every webhook exactly as it came, forwards it with retries and replays it later"
-  },
-  {
-    "name": "fitunder",
-    "description": "Makes a video, image, audio file or PDF fit under a size limit, with the best quality that fits"
-  },
-  {
-    "name": "treebroom",
-    "description": "Shows which git worktrees and branches are done, removes them without losing work, and can undo it"
-  },
-  {
-    "name": "testsuspect",
-    "description": "Finds which test makes another test fail, and tells a real order dependency from plain randomness"
-  },
-  {
-    "name": "comesback",
-    "description": "Proves that a restic, BorgBackup, Kopia or tar backup can be restored, by restoring it and checking the result"
-  },
-  {
-    "name": "envstray",
-    "description": "Finds environment variables that code uses and nothing defines, that are defined and never used, or that the example file leaves out"
-  },
-  {
-    "name": "pathwhy",
-    "description": "Explains why a user or process can or cannot read, write, execute, create or delete a path"
-  },
-  {
-    "name": "clockslip",
-    "description": "Shows when cron jobs, systemd timers, Kubernetes CronJobs and GitHub workflows really run next, and warns about the runs that surprise"
-  },
-  {
-    "name": "hardfold",
-    "description": "Finds duplicate files in directory trees and safely replaces them by hard links"
-  }
-]
+{
+  "at": "2026-12-27T23:43:01Z",
+  "shelf": [
+    {
+      "name": "lookdrift",
+      "description": "Shows what a change does to the look of a website, with every page before and after in three browsers"
+    },
+    {
+      "name": "guidemend",
+      "description": "Merges TV guides in XMLTV format and repairs their times and channel names"
+    },
+    {
+      "name": "sendroom",
+      "description": "Self hosted sending and receiving of large files, encrypted before they leave the sender, with uploads and downloads that resume"
+    },
+    {
+      "name": "redirproof",
+      "description": "Tests after a website move whether every old address leads straight to the right new one"
+    },
+    {
+      "name": "formbox",
+      "description": "Self hosted endpoint for the forms of static sites that stores every entry, sends it on and gives it back when it cannot"
+    },
+    {
+      "name": "histsecret",
+      "description": "Finds passwords, tokens and keys in the history of shells and other programs, removes them safely and keeps new ones out"
+    },
+    {
+      "name": "layerdust",
+      "description": "Explains what takes the disk space of Docker and removes only what is certainly not needed"
+    },
+    {
+      "name": "hookhold",
+      "description": "Self hosted inbox that keeps every webhook exactly as it came, forwards it with retries and replays it later"
+    },
+    {
+      "name": "fitunder",
+      "description": "Makes a video, image, audio file or PDF fit under a size limit, with the best quality that fits"
+    },
+    {
+      "name": "treebroom",
+      "description": "Shows which git worktrees and branches are done, removes them without losing work, and can undo it"
+    },
+    {
+      "name": "testsuspect",
+      "description": "Finds which test makes another test fail, and tells a real order dependency from plain randomness"
+    },
+    {
+      "name": "comesback",
+      "description": "Proves that a restic, BorgBackup, Kopia or tar backup can be restored, by restoring it and checking the result"
+    },
+    {
+      "name": "envstray",
+      "description": "Finds environment variables that code uses and nothing defines, that are defined and never used, or that the example file leaves out"
+    },
+    {
+      "name": "pathwhy",
+      "description": "Explains why a user or process can or cannot read, write, execute, create or delete a path"
+    },
+    {
+      "name": "clockslip",
+      "description": "Shows when cron jobs, systemd timers, Kubernetes CronJobs and GitHub workflows really run next, and warns about the runs that surprise"
+    },
+    {
+      "name": "hardfold",
+      "description": "Finds duplicate files in directory trees and safely replaces them by hard links"
+    }
+  ],
+  "waiting": [
+    {
+      "name": ".github",
+      "description": "Shared defaults for every umpty repository"
+    },
+    {
+      "name": "handbook",
+      "description": "How umpty software is built"
+    },
+    {
+      "name": "install",
+      "description": "Installs and updates umpty programs"
+    },
+    {
+      "name": "homebrew-tap",
+      "description": "Homebrew formulas for umpty programs"
+    },
+    {
+      "name": "nookshot",
+      "description": "Takes screenshots and screen recordings on macOS from the menu bar, marks them up at once and keeps everything on the Mac"
+    },
+    {
+      "name": "fleetnote",
+      "description": "One page about all your servers, read over SSH without installing anything on them"
+    },
+    {
+      "name": "upgradeorder",
+      "description": "Tells in which order many repositories that depend on each other can go to a new version of a language or framework, and what holds each of them back"
+    },
+    {
+      "name": "lockcost",
+      "description": "Tells whether a migration locks a MySQL or MariaDB table, and for how long"
+    },
+    {
+      "name": "fileguard",
+      "description": "Warns before a runaway program uses up the open files of a Mac, says which one it is, and ends it if you want that"
+    },
+    {
+      "name": "naplater",
+      "description": "Keeps a Mac awake for as long as you say or until something ends, and shows what else keeps it awake"
+    },
+    {
+      "name": "whogoes",
+      "description": "Shows which programs on your Mac connect to where, how much they send and receive, and since when"
+    },
+    {
+      "name": "hourthere",
+      "description": "Shows the time in other time zones in the macOS menu bar, for people who work with other countries"
+    },
+    {
+      "name": "slowtrial",
+      "description": "Explains why a MySQL or MariaDB query is slow and proves on a copy whether an index helps"
+    },
+    {
+      "name": "diskgrew",
+      "description": "Shows what grew on a disk since last week, also on the first run"
+    },
+    {
+      "name": "m3uprune",
+      "description": "Finds dead and double channels in an IPTV playlist without breaking the limits of the provider"
+    },
+    {
+      "name": "sayswhat",
+      "description": "Shows what programs, browsers and phones send to servers, and lets you change it while you develop"
+    },
+    {
+      "name": "dumpmask",
+      "description": "Turns a MySQL or MariaDB dump into one with invented data in which every relation still holds"
+    },
+    {
+      "name": "twinecut",
+      "description": "Unpacks zip, rar, 7z, tar and iso archives with a double click, and reads them in a process without rights"
+    },
+    {
+      "name": "rownook",
+      "description": "Browses, edits and queries MySQL, MariaDB, SQLite and PostgreSQL databases"
+    },
+    {
+      "name": "hopdial",
+      "description": "Plays live television from a playlist and any video file"
+    },
+    {
+      "name": "goneclean",
+      "description": "Removes applications from a Mac with everything that belongs to them, and puts them back when you change your mind"
+    },
+    {
+      "name": "tunnelrow",
+      "description": "Runs several VPNs at the same time, each for its own part of the traffic, also one through another"
+    },
+    {
+      "name": "openthat",
+      "description": "Opens applications, settings and files from one line, calculates, keeps a clipboard history and snippets, and arranges windows, for macOS"
+    },
+    {
+      "name": "sshtidy",
+      "description": "Shows which SSH keys still open an account, which show no sign of use and which are weak"
+    },
+    {
+      "name": "mailwhy",
+      "description": "Reads one received message and shows why it was not trusted, with the DNS record that fixes it"
+    },
+    {
+      "name": "glowknob",
+      "description": "Sets the resolution, refresh rate and brightness of every display from the menu bar of macOS"
+    },
+    {
+      "name": "volumeback",
+      "description": "Updates a Docker Compose application and brings back the old version with its data when the new one fails"
+    },
+    {
+      "name": "orgroll",
+      "description": "Shows every repository of a GitHub organization on one page, with live numbers"
+    },
+    {
+      "name": "personsweep",
+      "description": "Finds personal data in logs, dumps, archives and repositories, always masked"
+    },
+    {
+      "name": "umpty.github.io",
+      "description": "The site of umpty, with everything that is released and a line to ask for what is missing"
+    },
+    {
+      "name": "strayrecord",
+      "description": "Finds DNS records that point to services you no longer have"
+    }
+  ],
+  "left": [
+    "template-python",
+    "template-ts",
+    "template-rust",
+    "template-go",
+    "template-php",
+    "template-swift",
+    "template-csharp",
+    "template-cpp",
+    "template-kotlin",
+    "template-web",
+    "template-php-app",
+    "canary"
+  ]
+}

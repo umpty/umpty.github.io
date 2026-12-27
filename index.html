@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src %ask_connect%; base-uri 'none'; form-action %ask_policy%; require-trusted-types-for 'script'; trusted-types 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com%ask_connect%; base-uri 'none'; form-action %ask_policy%; require-trusted-types-for 'script'; trusted-types 'none'"
     >
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
@@ -56,7 +56,7 @@
     </div>
     <section class="shelf" id="software" aria-labelledby="made">
       <h2 id="made">Made so far</h2>
-      <ul>
+      <ul id="places" data-read="%shelf_at%">
         %shelf%
         <li><a class="free" id="free" href="#wish">This place is free. What should fill it?</a></li>
       </ul>
