@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-page: clamp(1.25rem, 4vw, 3.5rem);
+  --space-face: clamp(2.5rem, 8svh, 5.25rem);
+  --space-eyes: clamp(5.5rem, 2.9rem + 16vw, 20rem);
+  --space-mouth: clamp(1.5rem, 5vw, 4.25rem);
+  --space-lip: clamp(0.75rem, 2.4vw, 2.125rem);
+
+  --size-control: 3rem;
+  --size-eye: clamp(4.5rem, min(11.5vw, 20svh), 12.5rem);
+  --size-mouth: clamp(5.25rem, min(13vw, 23svh), 13rem);
+  --size-mouth-width: clamp(56rem, 62vw, 72rem);
+  --size-line: 13.25em;
+  --size-button: clamp(3.25rem, min(7.4vw, 13svh), 7rem);
+  --size-shelf: 86rem;
+
+  --font-text: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --text-small: 0.8125rem;
+  --text-body: 1.0625rem;
+  --text-large: clamp(1.2rem, 2vw, 1.6rem);
+  --text-heading: clamp(2rem, 4vw, 3rem);
+  --text-button: clamp(1rem, 1.7vw, 1.5rem);
+  --text-mouth: clamp(1.02rem, 3.3vw, 2.75rem);
+  --line-body: 1.4;
+  --line-heading: 1.1;
+  --weight-body: 400;
+  --weight-medium: 600;
+  --weight-strong: 700;
+
+  --face: #ffd60a;
+  --ink: #111111;
+  --on-ink: #ffd60a;
+  --lit: #ffe45c;
+  --background: light-dark(#fbfbf8, #111214);
+  --text: light-dark(#111111, #f4f3ee);
+  --text-muted: light-dark(#5a5b5f, #a9aab0);
+  --place: light-dark(#111111, #ffd60a);
+  --focus: light-dark(#111111, #ffd60a);
+
+  --border-thick: 3px;
+  --border-shut: 0.12;
+
+  --radius-round: 100rem;
+  --radius-lip: 1.5rem;
+  --radius-mark: 18.75%;
+
+  --focus-width: 3px;
+  --focus-offset: 4px;
+
+  --duration-blink: 240ms;
+  --ease-blink: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-blink: 0ms;
+  }
+}

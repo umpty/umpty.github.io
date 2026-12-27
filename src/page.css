@@ -1,0 +1,270 @@
+@import "./breakpoints.css";
+
+.first {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svb;
+  padding: var(--space-4) var(--space-page) var(--space-6);
+  background: var(--face);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.bar,
+.bar > nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.bar a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--size-control);
+  font-weight: var(--weight-strong);
+}
+
+.face {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-face);
+  padding-block: var(--space-5);
+}
+
+.eyes {
+  display: flex;
+  gap: var(--space-eyes);
+}
+
+.eyes > i {
+  inline-size: var(--size-eye);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.face:focus-within > .eyes > i {
+  animation: blink var(--duration-blink) var(--ease-blink);
+}
+
+.face:has([aria-busy="true"]) > .eyes > i {
+  animation: none;
+  transform: scaleY(var(--border-shut));
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(var(--border-shut));
+  }
+}
+
+.mouth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  inline-size: min(100%, var(--size-mouth-width));
+  min-block-size: var(--size-mouth);
+  padding: var(--space-3) var(--space-lip) var(--space-3) var(--space-mouth);
+  border-radius: calc(var(--size-mouth) / 2);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--text-mouth);
+  font-weight: var(--weight-strong);
+}
+
+.mouth:has(input:focus) {
+  outline: var(--focus-width) solid var(--ink);
+  outline-offset: var(--focus-offset);
+}
+
+.mouth > h1 {
+  flex: 1;
+  font-size: inherit;
+}
+
+.mouth > input {
+  flex: 1 1 var(--size-line);
+  min-inline-size: 0;
+  min-block-size: var(--size-control);
+  padding: 0;
+  border: 0;
+  background: none;
+  caret-color: currentcolor;
+  text-overflow: ellipsis;
+}
+
+.mouth > input:focus {
+  outline-color: transparent;
+}
+
+.mouth > input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.mouth > input:-webkit-autofill {
+  box-shadow: inset 0 0 0 100vmax var(--ink);
+  -webkit-text-fill-color: var(--on-ink);
+}
+
+.mouth > button,
+.button {
+  display: grid;
+  flex: none;
+  place-content: center;
+  margin-inline-start: auto;
+  min-block-size: var(--size-button);
+  padding-inline: var(--space-lip);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--face);
+  color: var(--ink);
+  font-size: var(--text-button);
+  line-height: var(--line-heading);
+  text-align: center;
+  cursor: pointer;
+}
+
+.mouth > button[hidden] {
+  display: none;
+}
+
+.mouth > button:hover,
+.button:hover {
+  background: var(--lit);
+}
+
+.mouth > button:active,
+.button:active {
+  transform: scale(0.97);
+}
+
+.mouth > :is(button, a):focus-visible {
+  outline-color: var(--on-ink);
+}
+
+.mouth[aria-busy="true"] > button {
+  cursor: progress;
+}
+
+.mouth small {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.mouth:has(> #thanks:not([hidden])) {
+  justify-content: center;
+  padding-inline: var(--space-mouth);
+  border-radius:
+    var(--radius-lip) var(--radius-lip) 50% 50% / var(--radius-lip) var(--radius-lip) 100% 100%;
+}
+
+#thanks:focus {
+  outline: none;
+}
+
+.motto {
+  font-size: var(--text-large);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.shelf {
+  background: var(--background);
+  color: var(--text);
+  padding: var(--space-8) var(--space-page);
+}
+
+.shelf > h2,
+.shelf > ul {
+  max-inline-size: var(--size-shelf);
+  margin-inline: auto;
+}
+
+.shelf > h2 {
+  font-size: var(--text-heading);
+}
+
+.shelf > ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+  margin-block-start: var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.shelf a {
+  display: block;
+  border-radius: var(--radius-lip);
+}
+
+.shelf img {
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: var(--space-3);
+}
+
+.shelf b,
+.shelf span {
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.shelf span {
+  color: var(--text-muted);
+}
+
+.shelf .free {
+  display: grid;
+  align-content: end;
+  aspect-ratio: 1;
+  padding: var(--space-5);
+  border: var(--border-thick) dashed var(--place);
+  border-radius: var(--radius-mark);
+  color: var(--place);
+  font-size: var(--text-large);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-heading);
+}
+
+.shelf a:hover {
+  text-decoration: none;
+}
+
+.shelf a:hover b,
+.shelf .free:hover {
+  text-decoration: underline;
+}
+
+@media (--desk) {
+  .shelf > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (--tablet) {
+  .shelf > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (--phone) {
+  .shelf > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .shelf .free {
+    aspect-ratio: auto;
+    min-block-size: 100%;
+    padding: var(--space-4);
+    font-size: var(--text-body);
+  }
+}

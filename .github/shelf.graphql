@@ -1,0 +1,24 @@
+query Shelf($owner: String!, $after: String) {
+  organization(login: $owner) {
+    repositories(first: 50, after: $after, privacy: PUBLIC, isArchived: false) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        description
+        isTemplate
+        latestRelease {
+          publishedAt
+          isPrerelease
+        }
+        mark: object(expression: "HEAD:.github/logo.svg") {
+          ... on Blob {
+            text
+          }
+        }
+      }
+    }
+  }
+}

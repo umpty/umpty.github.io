@@ -1,0 +1,9 @@
+name: Wish
+description: Software that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: More about it
+    validations:
+      required: false
