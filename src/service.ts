@@ -1,2 +1,2 @@
-/** The address of the form that receives the wishes. Empty as long as there is none: they then become issues. */
-export const service = '';
+/** The address of the form that receives the wishes. When it is empty, wishes become issues. */
+export const service = 'https://ask.umpty.org/f/gxzffbairvwngfgp66jhwttih4';

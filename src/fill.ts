@@ -28,7 +28,7 @@ function byService(address: string): typeof byIssue {
     ask_policy: origin,
     ask_connect: ` ${origin}`,
     ask_fields: `<input id="email" name="email" type="email" aria-label="Mail for an answer? Optional" placeholder="Mail for an answer?" maxlength="254" autocomplete="email" enterkeyhint="send" hidden disabled>
-        <input name="_website" aria-label="Leave empty" autocomplete="off" tabindex="-1" hidden>
+        <input name="_website" type="text" aria-label="Leave empty" autocomplete="off" tabindex="-1" hidden>
         <p id="thanks" tabindex="-1" hidden>Thank you</p>`,
     ask_button: 'Ask',
   };
