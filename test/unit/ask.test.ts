@@ -5,7 +5,10 @@ import { listen } from '../../src/ask.ts';
 import { fill } from '../../src/fill.ts';
 
 function open(service: string): HTMLFormElement {
-  const page = new DOMParser().parseFromString(fill(markup, [], service), 'text/html');
+  const page = new DOMParser().parseFromString(
+    fill(markup, { at: '', shelf: [] }, service),
+    'text/html',
+  );
   document.body.replaceWith(page.body);
   listen(document);
   const form = document.querySelector('form');

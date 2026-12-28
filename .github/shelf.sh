@@ -27,27 +27,33 @@ while :; do
   fi
 done
 
-jq -s --argjson left "$left" --rawfile own "$here/logo.svg" '
-  [ .[].data.organization.repositories.nodes[]
-    | select(.isTemplate | not)
-    | select(.latestRelease != null and (.latestRelease.isPrerelease | not))
-    | select(.mark.text != null and .mark.text != $own)
-    | select(.name | IN($left[]) | not) ]
-  | sort_by(.latestRelease.publishedAt) | reverse
+jq -s --argjson left "$left" --rawfile own "$here/logo.svg" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+  [ .[].data.organization.repositories.nodes[] ]
+  | map(. + {
+      released: (.latestRelease != null and (.latestRelease.isPrerelease | not)),
+      out: (.isTemplate or (.name | IN($left[])))
+    })
+  | {
+      at: $at,
+      shelf: (map(select(.released and (.out | not) and .mark.text != null and .mark.text != $own))
+        | sort_by(.latestRelease.publishedAt) | reverse),
+      waiting: map(select((.released or .out) | not)),
+      left: map(select(.out or (.released and (.mark.text == null or .mark.text == $own))) | .name)
+    }
 ' "$work/answers" > "$work/found"
 
-if [ "$(jq length "$work/found")" = 0 ]; then
+if [ "$(jq '.shelf | length' "$work/found")" = 0 ]; then
   fail "no repository of $owner has a release and a mark, so the shelf stays as it is"
 fi
-if ! jq -e 'all(.[]; (.name | test("^[a-z][a-z0-9-]*$")) and (.description // "") != "" and (.mark.text | test("^\\s*<svg[\\s>]") and length < 20000))' "$work/found" > /dev/null; then
+if ! jq -e 'all(.shelf[]; (.name | test("^[a-z][a-z0-9-]*$")) and (.description // "") != "" and (.mark.text | test("^\\s*<svg[\\s>]") and length < 20000))' "$work/found" > /dev/null; then
   fail "a repository has a name, a description or a mark that the shelf cannot show"
 fi
 
 mkdir "$work/shelf"
-jq 'map({name, description})' "$work/found" > "$work/shelf/shelf.json"
+jq 'def entry: {name, description: (.description // "")}; .shelf |= map(entry) | .waiting |= map(entry)' "$work/found" > "$work/shelf/shelf.json"
 while IFS= read -r name; do
-  jq -r --arg name "$name" '.[] | select(.name == $name) | .mark.text' "$work/found" > "$work/shelf/$name.svg"
-done < <(jq -r '.[].name' "$work/found")
+  jq -r --arg name "$name" '.shelf[] | select(.name == $name) | .mark.text' "$work/found" > "$work/shelf/$name.svg"
+done < <(jq -r '.shelf[].name' "$work/found")
 rm -rf "$shelf"
 mv "$work/shelf" "$shelf"
-echo "$(jq length "$shelf/shelf.json") on the shelf"
+echo "$(jq '.shelf | length' "$shelf/shelf.json") on the shelf"

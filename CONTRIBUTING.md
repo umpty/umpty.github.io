@@ -18,7 +18,9 @@ runs the lint, tests and audit of CI. `make fmt` formats, `make dev` serves the 
 
 `shelf/` holds the names, descriptions and marks that were on GitHub when somebody last ran `make shelf`. The tests and `make dev` use it as it is. `.github/workflows/pages.yml` reads it again before it publishes, every hour and after every merge, and changes nothing in the repository. When GitHub does not answer, or answers with something that the shelf cannot show, nothing is published and the site stays as it was. `canary` is left out by name, because it only proves that installing works.
 
-A release in another repository cannot start a workflow here without a token that is stored there. That is why the shelf is read every hour.
+A release in another repository cannot start a workflow here without a token that is stored there. That is why the shelf is read every hour, when GitHub starts the workflow in time.
+
+`src/refresh.ts` fills the gap in the browser. The API has no single request that tells which repositories have a release, so it searches for merged pull requests titled `Release vX.Y.Z`, as the handbook has them. That title is only a plan: a program counts as released when its branch `release` exists, which the release workflow makes at the end. Descriptions come from `waiting.json`, which the build writes with every repository that has no release yet. A program that is newer than that file has no description until the next build. A mark that does not load is replaced by the face of umpty.
 
 ## The form
 

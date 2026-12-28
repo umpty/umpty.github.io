@@ -44,20 +44,21 @@ The first screen is one question with a place to answer it. Below it is only wha
 
 ## Updates
 
-A reload is the update. The page stores nothing.
+A reload is the update. The page stores the names of new releases that it found, and when it asked. Losing that costs one more request.
 
 ## Budgets
 
 | Budget | Target | Measured by |
 |---|---|---|
 | Whole site, compressed | 60 kB | `make lint` |
-| Requests to others | none before something is sent | `test/e2e/site.ts`, in every test |
+| Requests to others | none while the shelf is less than an hour old, then one question to the API of GitHub an hour | `test/e2e/site.ts` and `test/e2e/shelf.spec.ts` |
 
 ## Entry points
 
 - The wish and the mail address. The page sends them as form data and never shows them again. GitHub and formbox judge them.
 - Names, descriptions and marks from GitHub. Names have to match a pattern, text is escaped, and marks are shown as images, in which nothing can run.
 - The answer of the form service. Only its status is read.
+- The answer of GitHub in the browser. Names have to match a pattern and belong to umpty, text is only ever text, and marks are images.
 
 ## Deviations
 
@@ -67,4 +68,4 @@ From the blueprint: no content file, because the page has three sentences. The o
 
 - The page answers at <https://umpty.org/> and fits from 320 to 1920 pixels in Chromium, Firefox and WebKit.
 - A wish typed there is the title of a new issue, with and without scripts.
-- A new release is on the shelf within two hours, without anybody doing something.
+- A visitor sees a new release at most an hour after it is there, also when the workflow of the site is late.

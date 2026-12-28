@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
+import found from '../../shelf/shelf.json' with { type: 'json' };
 import { serve } from './server.ts';
 
 const path = '/';
@@ -10,6 +11,11 @@ type Options = {
   /** The test makes a request fail, which every browser logs as an error. */
   readonly refused: boolean;
 };
+
+/** A moment after the shelf of the built site was read. */
+export function after(minutes: number): Date {
+  return new Date(Date.parse(found.at) + minutes * 60_000);
+}
 
 type Site = { readonly directory: string; readonly origin: string };
 
@@ -48,6 +54,7 @@ export const test = base.extend<Options, Site>({
       }
     });
     page.on('pageerror', (error) => problems.push(error.message));
+    await page.clock.setFixedTime(after(10));
     await use(page);
     expect(problems).toEqual([]);
   },

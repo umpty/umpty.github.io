@@ -1,5 +1,11 @@
 export type Entry = { readonly name: string; readonly description: string };
 
+/** What was on GitHub when the shelf was read. */
+export type Shelf = {
+  readonly at: string;
+  readonly shelf: readonly Entry[];
+};
+
 const owner = 'https://github.com/umpty';
 const issues = `${owner}/umpty.github.io/issues/new`;
 
@@ -8,7 +14,7 @@ const byIssue = {
   ask_method: 'get',
   ask_name: 'title',
   ask_policy: 'https://github.com',
-  ask_connect: "'none'",
+  ask_connect: '',
   ask_fields: '<input type="hidden" name="template" value="wish.yml">',
   ask_button: 'Ask <small>on GitHub</small>',
 };
@@ -20,7 +26,7 @@ function byService(address: string): typeof byIssue {
     ask_method: 'post',
     ask_name: 'wish',
     ask_policy: origin,
-    ask_connect: origin,
+    ask_connect: ` ${origin}`,
     ask_fields: `<input id="email" name="email" type="email" aria-label="Mail for an answer? Optional" placeholder="Mail for an answer?" maxlength="254" autocomplete="email" enterkeyhint="send" hidden disabled>
         <input name="_website" aria-label="Leave empty" autocomplete="off" tabindex="-1" hidden>
         <p id="thanks" tabindex="-1" hidden>Thank you</p>`,
@@ -47,9 +53,10 @@ function place({ name, description }: Entry): string {
 }
 
 /** Puts the shelf and the address of the form into the page. */
-export function fill(page: string, shelf: readonly Entry[], service: string): string {
+export function fill(page: string, { at, shelf }: Shelf, service: string): string {
   const values: Readonly<Record<string, string>> = {
     ...(service === '' ? byIssue : byService(service)),
+    shelf_at: escaped(at),
     shelf: shelf.map(place).join('\n        '),
   };
   return page.replace(/%([a-z_]+)%/g, (_, name: string) => {
