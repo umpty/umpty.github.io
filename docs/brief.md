@@ -34,7 +34,7 @@ The first screen is one question with a place to answer it. Below it is only wha
 
 - One page: the face with the line for a wish, and the shelf.
 - The shelf fills itself from GitHub.
-- The form works without scripts, for issues now and for formbox when its address is set.
+- The form works without scripts, for formbox, and for issues when no address is set.
 
 ## Non goals
 
@@ -67,5 +67,5 @@ From the blueprint: no content file, because the page has three sentences. The o
 ## Done
 
 - The page answers at <https://umpty.org/> and fits from 320 to 1920 pixels in Chromium, Firefox and WebKit.
-- A wish typed there is the title of a new issue, with and without scripts.
+- A wish typed there arrives in formbox, with and without scripts.
 - A visitor sees a new release at most an hour after it is there, also when the workflow of the site is late.
