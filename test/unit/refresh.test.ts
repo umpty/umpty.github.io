@@ -39,7 +39,8 @@ function answer({ items = [], status = 200, branches = [] }: Answers) {
     return new Response(null, { status: branches.includes(name) ? 200 : 404 });
   });
   vi.stubGlobal('fetch', fetched);
-  return () => fetched.mock.calls.filter(([address]) => address.includes('api.github.com')).length;
+  return () =>
+    fetched.mock.calls.filter(([address]) => address.startsWith('https://api.github.com/')).length;
 }
 
 function names(): (string | null)[] {
